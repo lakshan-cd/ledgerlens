@@ -9,7 +9,8 @@ import type {
   UploadResponse,
 } from './types'
 
-const BASE = '/api'
+/** Backend API prefix. Set `VITE_API_BASE_URL` at build/deploy time (include `/api`). */
+const BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '')
 
 /** Error thrown for any non-2xx API response. */
 export class ApiError extends Error {
