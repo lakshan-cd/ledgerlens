@@ -1,0 +1,23 @@
+# Render Blueprint — create the service with "New > Blueprint" pointing at this repo.
+# After creation: (1) set ANTHROPIC_API_KEY in the service's Environment tab,
+# (2) turn Auto-Deploy OFF (Settings > Build & Deploy) so deploys happen only
+#     through the GitHub Actions pipeline's deploy hook,
+# (3) copy the service's Deploy Hook URL into the repo secret RENDER_DEPLOY_HOOK.
+services:
+  - type: web
+    name: ledgerlens
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false # set manually in the dashboard; never in the repo
+      - key: ANTHROPIC_MODEL
+        value: claude-opus-4-8
+      - key: FALLBACK_MODEL
+        value: claude-sonnet-4-6
+      - key: FERNET_KEY
+        generateValue: true
+      - key: SESSION_TTL_SECONDS
+        value: "3600"

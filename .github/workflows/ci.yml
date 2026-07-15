@@ -1,0 +1,67 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r backend/requirements-dev.txt
+      - name: Lint (ruff)
+        run: ruff check backend
+      - name: Regenerate synthetic fixtures
+        run: python scripts/generate_fixtures.py
+      - name: Tests (mocked LLM — no secrets used in CI)
+        run: python -m pytest backend/tests -q
+      - name: Render the Test Cases deliverable from recorded results
+        run: python scripts/render_test_cases.py
+      - name: Upload test-cases doc artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-cases-doc
+          path: docs/test_cases.md
+
+  docker-smoke:
+    runs-on: ubuntu-latest
+    needs: lint-test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t ledgerlens:ci .
+      - name: Boot container and smoke-test /api/health
+        run: |
+          docker run -d --rm -p 8000:8000 -e ANTHROPIC_API_KEY=ci-placeholder --name ledgerlens ledgerlens:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/api/health; then ok=1; break; fi
+            sleep 1
+          done
+          docker logs ledgerlens
+          [ "${ok:-0}" = "1" ]
+          # SPA must be served too
+          curl -fsS http://localhost:8000/ | grep -qi "<!doctype html"
+          docker stop ledgerlens
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: docker-smoke
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - name: Trigger Render deploy (auto-deploy is OFF — this hook is the only deploy path)
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "RENDER_DEPLOY_HOOK secret not configured — skipping deploy."
+            exit 0
+          fi
+          curl -fsS "$RENDER_DEPLOY_HOOK"
+          echo "deploy triggered"
