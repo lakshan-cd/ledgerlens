@@ -59,7 +59,7 @@ docker run -p 8000:8000 -e ANTHROPIC_API_KEY=sk-ant-... ledgerlens
 
 | Var | Default | Purpose |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | — | required |
+| `ANTHROPIC_API_KEY` | _(none — required)_ | Claude API key; set in env / Render |
 | `ANTHROPIC_MODEL` | `claude-opus-4-8` | primary model |
 | `FALLBACK_MODEL` | (unset) | retry model on API failure (demo resilience) |
 | `FERNET_KEY` | (unset) | enables opt-in encrypted persistence |

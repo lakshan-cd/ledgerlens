@@ -1,6 +1,15 @@
 """Environment-driven configuration. No secrets are ever hardcoded."""
 
 import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# Load `.env` from repo root or backend/. override=True so a bad shell `set`
+# cannot shadow the file (common on Windows when PowerShell syntax is used in cmd).
+_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(_ROOT / ".env", override=True)
+load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=True)
 
 ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-opus-4-8")
 # Optional model to fall back to on API errors/overload (demo resilience switch).

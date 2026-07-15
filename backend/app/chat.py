@@ -38,13 +38,16 @@ TOOLS = [
             "required": ["query", "category", "direction", "date_from", "date_to", "limit"],
             "properties": {
                 "query": {
-                    "type": ["string", "null"],
+                    "type": "string",
                     "description": "case-insensitive substring matched against description/merchant",
                 },
-                "category": {"type": ["string", "null"], "enum": CATEGORIES + [None]},
+                "category": {
+                    "type": "string",
+                    "description": "case-insensitive substring matched against description/merchant",
+                },
                 "direction": {"type": "string", "enum": ["in", "out", "any"]},
-                "date_from": {"type": ["string", "null"], "description": "ISO date inclusive"},
-                "date_to": {"type": ["string", "null"], "description": "ISO date inclusive"},
+                "date_from": {"type": "string", "description": "ISO date inclusive"},
+                "date_to": {"type": "string", "description": "ISO date inclusive"},
                 "limit": {"type": "integer", "description": "max rows to return (<= 50)"},
             },
         },
@@ -63,7 +66,7 @@ TOOLS = [
             "properties": {
                 "group_by": {"type": "string", "enum": ["category", "merchant", "month"]},
                 "direction": {"type": "string", "enum": ["in", "out", "any"]},
-                "category": {"type": ["string", "null"], "enum": CATEGORIES + [None]},
+                "category": {"type": "string", "enum": CATEGORIES},
             },
         },
     },
