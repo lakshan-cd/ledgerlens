@@ -15,16 +15,6 @@ ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-opus-4-8")
 # Optional model to fall back to on API errors/overload (demo resilience switch).
 FALLBACK_MODEL = os.environ.get("FALLBACK_MODEL", "")
 
-# Comma-separated browser origins allowed to call the API (needed if FE is on another host).
-CORS_ORIGINS = [
-    o.strip()
-    for o in os.environ.get(
-        "CORS_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173",
-    ).split(",")
-    if o.strip()
-]
-
 MAX_UPLOAD_BYTES = int(os.environ.get("MAX_UPLOAD_BYTES", str(20 * 1024 * 1024)))
 SESSION_TTL_SECONDS = int(os.environ.get("SESSION_TTL_SECONDS", "3600"))
 
