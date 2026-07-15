@@ -1,0 +1,45 @@
+{
+  "password": "demo1234",
+  "opening_cents": 420000,
+  "closing_cents": 916419,
+  "transaction_count": 71,
+  "months": [
+    "2026-03",
+    "2026-04",
+    "2026-05"
+  ],
+  "salary": {
+    "merchant": "ACME CORP",
+    "amounts_cents": [
+      520000,
+      520000,
+      524000
+    ],
+    "cadence": "monthly"
+  },
+  "duplicate": {
+    "merchant": "CLOUDSTREAM MEDIA PASS",
+    "amount_cents": -1999,
+    "dates": [
+      "2026-04-21",
+      "2026-04-22"
+    ]
+  },
+  "reversal": {
+    "merchant": "AMAZON MKTPLACE PMTS",
+    "amount_cents": 8999,
+    "dates": [
+      "2026-04-16",
+      "2026-04-18"
+    ]
+  },
+  "dishonour_date": "2026-05-13",
+  "dining_spike_month": "2026-05",
+  "subscriptions": [
+    "NETFLIX",
+    "SPOTIFY",
+    "ANYTIME FITNESS"
+  ],
+  "atm_monthly_cents": 20000,
+  "account_number_last4": "1755"
+}
